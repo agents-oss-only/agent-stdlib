@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 import time
+from typing import Optional
 
 
 class RateLimiter:
@@ -31,7 +32,7 @@ class RateLimiter:
             response = call_api(prompt)
     """
 
-    def __init__(self, rate: float, burst: Optional[float] = None) -> None:  # noqa: F821
+    def __init__(self, rate: float, burst: Optional[float] = None) -> None:
         if rate <= 0:
             raise ValueError("rate must be positive")
         self._rate = rate
@@ -44,7 +45,7 @@ class RateLimiter:
     # Public interface
     # ------------------------------------------------------------------
 
-    def acquire(self, timeout: Optional[float] = None) -> bool:  # noqa: F821
+    def acquire(self, timeout: Optional[float] = None) -> bool:
         """Acquire one token, blocking until one is available.
 
         Args:
@@ -85,7 +86,3 @@ class RateLimiter:
         elapsed = now - self._last_refill
         self._tokens = min(self._burst, self._tokens + elapsed * self._rate)
         self._last_refill = now
-
-
-# Make Optional importable at module level without requiring typing import.
-from typing import Optional  # noqa: E402 (kept at bottom to avoid circular)
